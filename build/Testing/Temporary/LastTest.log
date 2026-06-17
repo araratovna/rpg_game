@@ -1,0 +1,24 @@
+Start testing: Jun 17 06:13 Турция (зима)
+----------------------------------------------------------
+1/1 Testing: RpgUnitTests
+1/1 Test: RpgUnitTests
+Command: "C:/Users/admin/Desktop/project-aip2/build/rpg_tests.exe"
+Directory: C:/Users/admin/Desktop/project-aip2/build
+"RpgUnitTests" start time: Jun 17 06:13 Турция (зима)
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.11"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases:  6 |  6 passed | 0 failed | 0 skipped
+[doctest] assertions: 10 | 10 passed | 0 failed |
+[doctest] Status: SUCCESS!
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"RpgUnitTests" end time: Jun 17 06:13 Турция (зима)
+"RpgUnitTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Jun 17 06:13 Турция (зима)

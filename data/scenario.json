@@ -1,0 +1,245 @@
+{
+    "scenes": {
+        "start": {
+            "title": "Таверна 'Старый Дуб'",
+            "description": "Ты сидишь за столиком. За окном темнеет. Внезапно вбегает крестьянин: 'Помогите! Мою дочь увели в лес!'",
+            "choices": [
+                {"text": "Предложить помощь и пойти в лес", "chance": 100, "success": "forest", "fail": "forest", "exp": 5},
+                {"text": "Поторговаться за награду (нужно 20 золота)", "chance": 80, "success": "forest", "fail": "refuse", "gold_win": -20, "exp": 5, "need_gold": 20},
+                {"text": "Допить эль и забыть", "chance": 100, "success": "end_ignore", "fail": "end_ignore"}
+            ]
+        },
+        "refuse": {
+            "title": "Таверна",
+            "description": "Крестьянин кричит, что ты жадина. Тебя выгоняют.",
+            "choices": [
+                {"text": "Всё равно пойти в лес", "chance": 100, "success": "forest", "fail": "forest"},
+                {"text": "Уйти домой", "chance": 100, "success": "end_coward", "fail": "end_coward"}
+            ]
+        },
+        "forest": {
+            "title": "Опушка Темного Леса",
+            "description": "Лес молчит. Следы ведут глубже. Направо — болото, налево — чаща, прямо — башня.",
+            "choices": [
+                {"text": "Направо, к болоту", "chance": 60, "success": "swamp", "fail": "swamp_fail", "health_lose": -20, "exp": 10},
+                {"text": "Налево, в чащу", "chance": 70, "success": "thicket", "fail": "thicket_fail", "health_lose": -15, "exp": 10},
+                {"text": "Прямо к башне (нужна Карта леса)", "chance": 90, "success": "tower_secret", "fail": "tower", "exp": 20, "need_item": "Карта леса"},
+                {"text": "Осмотреться (нужен опыт)", "chance": 85, "success": "cache", "fail": "forest", "exp": 5, "need_exp": 10}
+            ]
+        },
+        "swamp": {
+            "title": "Болото",
+            "description": "Ты нашел лодку и переправился. На острове — разрушенная хижина.",
+            "choices": [
+                {"text": "Заглянуть в хижину", "chance": 50, "success": "hut", "fail": "trap", "health_lose": -25, "gold_win": 30, "exp": 15},
+                {"text": "Обойти", "chance": 80, "success": "deep_forest", "fail": "swamp_fail", "health_lose": -10, "exp": 5}
+            ]
+        },
+        "swamp_fail": {
+            "title": "Трясина",
+            "description": "Ты провалился по пояс в грязь. Едва выбрался.",
+            "choices": [
+                {"text": "Идти дальше", "chance": 100, "success": "deep_forest", "fail": "deep_forest"}
+            ]
+        },
+        "thicket": {
+            "title": "Чаща",
+            "description": "На алтаре лежит светящийся кристалл.",
+            "choices": [
+                {"text": "Взять кристалл", "chance": 75, "success": "crystal", "fail": "curse", "health_lose": -30, "exp": 20},
+                {"text": "Не трогать", "chance": 100, "success": "deep_forest", "fail": "deep_forest", "exp": 5}
+            ]
+        },
+        "thicket_fail": {
+            "title": "Колючий куст",
+            "description": "Колючки царапают, под ногами — яма с кольями.",
+            "choices": [
+                {"text": "Продолжить", "chance": 100, "success": "deep_forest", "fail": "deep_forest"}
+            ]
+        },
+        "hut": {
+            "title": "Тайник",
+            "description": "Сундук с золотом эльфов и карта 'Башня Теней'!",
+            "choices": [
+                {"text": "Взять всё и идти к башне", "chance": 100, "success": "tower", "fail": "tower", "gold_win": 50, "exp": 10}
+            ]
+        },
+        "trap": {
+            "title": "Ловушка!",
+            "description": "Приманка! Гоблин ранит тебя кинжалом.",
+            "choices": [
+                {"text": "Драться", "chance": 60, "success": "goblin_win", "fail": "end_wounded", "health_lose": -50, "exp": 15},
+                {"text": "Бежать", "chance": 50, "success": "deep_forest", "fail": "end_wounded", "health_lose": -30}
+            ]
+        },
+        "crystal": {
+            "title": "Сила кристалла",
+            "description": "Энергия наполняет тебя! Магия защищает.",
+            "choices": [
+                {"text": "Идти к башне", "chance": 100, "success": "tower_buffed", "fail": "tower_buffed", "health_win": 30, "exp": 10}
+            ]
+        },
+        "curse": {
+            "title": "Проклятие",
+            "description": "Кристалл темный! Высасывает жизнь.",
+            "choices": [
+                {"text": "Бросить и бежать", "chance": 70, "success": "deep_forest", "fail": "end_cursed", "health_lose": -60}
+            ]
+        },
+        "goblin_win": {
+            "title": "Победа",
+            "description": "Гоблин повержен! В кармане — ключ от башни.",
+            "choices": [
+                {"text": "К башне", "chance": 100, "success": "tower", "fail": "tower", "exp": 10}
+            ]
+        },
+        "cache": {
+            "title": "Тайник следопыта",
+            "description": "Под корягой — мешочек золота и зелье!",
+            "choices": [
+                {"text": "Взять и идти", "chance": 100, "success": "forest", "fail": "forest", "gold_win": 25, "health_win": 20, "exp": 5}
+            ]
+        },
+        "tower_secret": {
+            "title": "Тайный путь",
+            "description": "Карта показывает потайной вход! Обходишь ловушки.",
+            "choices": [
+                {"text": "Вверх по лестнице", "chance": 100, "success": "tower_top", "fail": "tower_top", "exp": 15}
+            ]
+        },
+        "tower": {
+            "title": "Башня Теней",
+            "description": "Внутри башни. Лестница ведет наверх, подвал светится.",
+            "choices": [
+                {"text": "Наверх", "chance": 70, "success": "tower_top", "fail": "trap_stairs", "health_lose": -20, "exp": 15},
+                {"text": "В подвал", "chance": 50, "success": "basement", "fail": "trap_basement", "health_lose": -25, "exp": 10}
+            ]
+        },
+        "tower_buffed": {
+            "title": "Башня (усиленный)",
+            "description": "Магия кристалла защищает. Уверенно идешь вглубь.",
+            "choices": [
+                {"text": "Наверх", "chance": 90, "success": "tower_top", "fail": "trap_stairs", "health_lose": -10, "exp": 15}
+            ]
+        },
+        "trap_stairs": {
+            "title": "Обвал",
+            "description": "На лестнице обвал! Камни падают.",
+            "choices": [
+                {"text": "Прорваться", "chance": 100, "success": "tower_top", "fail": "tower_top", "health_win": -15}
+            ]
+        },
+        "trap_basement": {
+            "title": "Проклятый подвал",
+            "description": "Иллюзия! Ты в ловушке темной магии.",
+            "choices": [
+                {"text": "Выбраться!", "chance": 50, "success": "basement", "fail": "end_cursed", "health_lose": -35}
+            ]
+        },
+        "basement": {
+            "title": "Портал",
+            "description": "За порталом — пленница. Рядом стоит темный маг.",
+            "choices": [
+                {"text": "Атаковать мага", "chance": 55, "success": "end_hero", "fail": "end_mage", "health_lose": -50, "exp": 30},
+                {"text": "Договориться", "chance": 40, "success": "end_peace", "fail": "end_mage", "health_lose": -40, "exp": 20}
+            ]
+        },
+        "deep_forest": {
+            "title": "Глубь леса",
+            "description": "Сердце Темного Леса. Дороги нет, башня вдали. Ночь.",
+            "choices": [
+                {"text": "Разбить лагерь", "chance": 75, "success": "tower", "fail": "ambush", "health_lose": -25, "exp": 5},
+                {"text": "Идти ночью", "chance": 45, "success": "tower", "fail": "ambush", "health_lose": -35, "exp": 10}
+            ]
+        },
+        "ambush": {
+            "title": "Волки",
+            "description": "Стая окружает в темноте.",
+            "choices": [
+                {"text": "Драться", "chance": 50, "success": "tower", "fail": "end_wolves", "health_lose": -60, "exp": 20},
+                {"text": "Залезть на дерево", "chance": 70, "success": "tower", "fail": "end_wolves", "health_lose": -40, "exp": 10}
+            ]
+        },
+        "tower_top": {
+            "title": "Вершина башни",
+            "description": "Пленница! Но древний дракон просыпается.",
+            "choices": [
+                {"text": "Сразить дракона (нужен Магический амулет)", "chance": 80, "success": "end_dragon", "fail": "end_dragon_dead", "health_lose": -80, "exp": 50, "need_item": "Магический амулет"},
+                {"text": "Украсть и бежать", "chance": 55, "success": "end_escape", "fail": "end_dragon_dead", "health_lose": -50, "exp": 25},
+                {"text": "Поговорить с драконом", "chance": 35, "success": "end_dragon_friend", "fail": "end_dragon_dead", "health_lose": -60, "exp": 30}
+            ]
+        },
+        "end_hero": {
+            "title": "Герой леса",
+            "description": "Ты победил темного мага! Девушка спасена.",
+            "is_ending": true,
+            "ending_text": "Крестьянин обнимает дочь. Тебе дают золото и титул 'Защитник Леса'!"
+        },
+        "end_dragon": {
+            "title": "Драконоборец",
+            "description": "Амулет защищает от огня! Ты побеждаешь.",
+            "is_ending": true,
+            "ending_text": "Дракон повержен! Король лично благодарит. Слава и богатство!"
+        },
+        "end_escape": {
+            "title": "Хитрый спаситель",
+            "description": "Ты вывел девушку, пока дракон спал!",
+            "is_ending": true,
+            "ending_text": "Никто не пострадал. Награда получена. Хитрость лучше силы."
+        },
+        "end_peace": {
+            "title": "Мирный договор",
+            "description": "Ты убедил мага отпустить пленницу.",
+            "is_ending": true,
+            "ending_text": "Маг уходит в другие земли. Мир без кровопролития."
+        },
+        "end_dragon_friend": {
+            "title": "Друг драконов",
+            "description": "Дракон мудр! Отпускает пленницу, впечатленный смелостью.",
+            "is_ending": true,
+            "ending_text": "Ты получаешь драконий коготь — дар силы. Редкая концовка!"
+        },
+        "end_ignore": {
+            "title": "Безразличие",
+            "description": "Ты допил эль и уснул. Девушку не нашли.",
+            "is_ending": true,
+            "ending_text": "Ты прожил спокойную жизнь, но иногда думаешь: а что если?"
+        },
+        "end_coward": {
+            "title": "Трус",
+            "description": "Ты ушел. Лес поглотил еще одну душу.",
+            "is_ending": true,
+            "ending_text": "Ты выжил, но потерял уважение. Таверна больше не принимает тебя."
+        },
+        "end_wounded": {
+            "title": "Смерть от ран",
+            "description": "Раны слишком глубоки. Ты падаешь.",
+            "is_ending": true,
+            "ending_text": "Твое тело найдут через неделю. Еще один неизвестный герой."
+        },
+        "end_cursed": {
+            "title": "Вечное проклятие",
+            "description": "Тьма поглощает тебя. Ты стал призраком башни.",
+            "is_ending": true,
+            "ending_text": "Вечное проклятие. Теперь ты — один из тех, кого боятся путники."
+        },
+        "end_mage": {
+            "title": "Темная магия",
+            "description": "Маг слишком силен. Последнее — его холодная улыбка.",
+            "is_ending": true,
+            "ending_text": "Твоя душа заперта в кристалле. Вечная темнота."
+        },
+        "end_wolves": {
+            "title": "Добыча",
+            "description": "Волки не оставили шансов.",
+            "is_ending": true,
+            "ending_text": "Природа взяла свое. Твое путешествие окончено."
+        },
+        "end_dragon_dead": {
+            "title": "Драконий огонь",
+            "description": "Дракон испепелил тебя одним выдохом.",
+            "is_ending": true,
+            "ending_text": "Драконы — вершина пищевой цепи. Ты узнал это слишком поздно."
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/admin/Desktop/project-aip2/build/cmake_install.cmake",
+		"C:/Users/admin/Desktop/project-aip2/build/_deps/json-build/cmake_install.cmake",
+		"C:/Users/admin/Desktop/project-aip2/build/_deps/doctest-build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
